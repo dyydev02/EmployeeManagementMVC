@@ -1,0 +1,68 @@
+@model EmployeeManagement.Application.Features.Employees.Commands.CreateEmployeeCommand
+
+@{
+    var departments = ViewBag.Departments as IEnumerable<EmployeeManagement.Domain.Dtos.DepartmentDto>;
+}
+
+<div class="modal-header bg-primary text-white">
+    <h5 class="modal-title">
+        <i class="bi bi-plus-circle me-2"></i>Create New Employee
+    </h5>
+    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+</div>
+<form id="createForm" asp-action="Create" method="post" onsubmit="return submitForm('#createForm');">
+    @Html.AntiForgeryToken()
+    <div class="modal-body">
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+        <div class="mb-3">
+            <label asp-for="EmployeeName" class="form-label fw-semibold">
+                <i class="bi bi-person me-1"></i>Employee Name
+            </label>
+            <input asp-for="EmployeeName" class="form-control" placeholder="Enter employee name" autofocus />
+            <span asp-validation-for="EmployeeName" class="text-danger small"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="DayOfBirth" class="form-label fw-semibold">
+                <i class="bi bi-calendar me-1"></i>Date of Birth
+            </label>
+            <input asp-for="DayOfBirth" class="form-control" type="date" />
+            <span asp-validation-for="DayOfBirth" class="text-danger small"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="DepartmentId" class="form-label fw-semibold">
+                <i class="bi bi-building me-1"></i>Department
+            </label>
+            <select asp-for="DepartmentId" class="form-select" asp-items="@(new SelectList(departments, "Id", "DepartmentName"))">
+                <option value="">-- Select Department --</option>
+            </select>
+            <span asp-validation-for="DepartmentId" class="text-danger small"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Status" class="form-label fw-semibold">
+                <i class="bi bi-check-circle me-1"></i>Status
+            </label>
+            <select asp-for="Status" class="form-select">
+                <option value="Active">Active</option>
+                <option value="On Leave">On Leave</option>
+                <option value="Resigned">Resigned</option>
+            </select>
+            <span asp-validation-for="Status" class="text-danger small"></span>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+            <i class="bi bi-x-circle me-1"></i>Cancel
+        </button>
+        <button type="submit" class="btn btn-primary">
+            <i class="bi bi-check-circle me-1"></i>Create
+        </button>
+    </div>
+</form>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

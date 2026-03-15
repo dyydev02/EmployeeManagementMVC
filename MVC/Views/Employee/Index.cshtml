@@ -1,0 +1,137 @@
+@model IEnumerable<EmployeeManagement.Domain.Dtos.EmployeeDto>
+
+@{
+    ViewData["Title"] = "Employees";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>Employees</h1>
+    <button type="button" class="btn btn-primary" onclick="openCreateModal()">
+        <i class="bi bi-plus-circle me-1"></i>Create New
+    </button>
+</div>
+
+<!-- Alert container left for backward compatibility (Toastr used for notifications) -->
+<div id="alertContainer" style="display:none;"></div>
+
+<table class="table table-hover" id="employeesTable">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Birth Date</th>
+            <th>Department</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>@item.Id</td>
+            <td>@item.EmployeeName</td>
+            <td>@item.DayOfBirth.ToShortDateString()</td>
+            <td>@item.DepartmentName</td>
+            <td>
+                <span class="badge bg-@(item.Status == "Active" ? "success" : item.Status == "On Leave" ? "warning" : "secondary")">
+                    @item.Status
+                </span>
+            </td>
+            <td>
+                <button class="btn btn-sm btn-warning" onclick="openEditModal(@item.Id)">
+                    <i class="bi bi-pencil"></i> Edit
+                </button>
+                <button class="btn btn-sm btn-danger" onclick="openDeleteModal(@item.Id)">
+                    <i class="bi bi-trash"></i> Delete
+                </button>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
+
+<!-- Modal Container -->
+<div class="modal fade" id="employeeModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content" id="modalContent">
+            <!-- Content will be loaded here -->
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+    function openCreateModal() {
+        $.ajax({
+            url: '@Url.Action("Create", "Employee")',
+            type: 'GET',
+            success: function(result) {
+                $('#modalContent').html(result);
+                $('#employeeModal').modal('show');
+            },
+            error: function() {
+                toastr.error('Error loading form');
+            }
+        });
+    }
+
+    function openEditModal(id) {
+        $.ajax({
+            url: '@Url.Action("Edit", "Employee")/' + id,
+            type: 'GET',
+            success: function(result) {
+                $('#modalContent').html(result);
+                $('#employeeModal').modal('show');
+            },
+            error: function() {
+                toastr.error('Error loading form');
+            }
+        });
+    }
+
+    function openDeleteModal(id) {
+        $.ajax({
+            url: '@Url.Action("Delete", "Employee")/' + id,
+            type: 'GET',
+            success: function(result) {
+                $('#modalContent').html(result);
+                $('#employeeModal').modal('show');
+            },
+            error: function() {
+                toastr.error('Error loading form');
+            }
+        });
+    }
+
+    function submitForm(formId) {
+        var form = $(formId);
+        $.ajax({
+            url: form.attr('action'),
+            type: form.attr('method'),
+            data: form.serialize(),
+            success: function(response) {
+                if (response.success) {
+                    $('#employeeModal').modal('hide');
+                    toastr.success(response.message);
+                    setTimeout(() => location.reload(), 1500);
+                } else {
+                    if (response.errors) {
+                        var errorHtml = '<div class="alert alert-danger">';
+                        response.errors.forEach(err => errorHtml += err + '<br>');
+                        errorHtml += '</div>';
+                        $('#modalContent .modal-body').prepend(errorHtml);
+                        } else {
+                        toastr.error(response.message || 'An error occurred');
+                    }
+                }
+            },
+            error: function() {
+                toastr.error('An error occurred');
+            }
+        });
+        return false;
+    }
+
+    // Notifications are shown using Toastr (configured in _Layout.cshtml)
+</script>
+}

@@ -1,0 +1,37 @@
+@model EmployeeManagement.Application.Features.Departments.Commands.UpdateDepartmentCommand
+
+<div class="modal-header bg-warning">
+    <h5 class="modal-title">
+        <i class="bi bi-pencil me-2"></i>Edit Department
+    </h5>
+    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+</div>
+<form id="editForm" asp-action="Edit" asp-route-id="@Model.Id" method="post" onsubmit="return submitForm('#editForm');">
+    @Html.AntiForgeryToken()
+    <div class="modal-body">
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+        <input type="hidden" asp-for="Id" />
+        
+        <div class="mb-3">
+            <label asp-for="DepartmentName" class="form-label fw-semibold">
+                <i class="bi bi-building me-1"></i>Department Name
+            </label>
+            <input asp-for="DepartmentName" 
+                   class="form-control" 
+                   placeholder="Enter department name" />
+            <span asp-validation-for="DepartmentName" class="text-danger small"></span>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+            <i class="bi bi-x-circle me-1"></i>Cancel
+        </button>
+        <button type="submit" class="btn btn-warning">
+            <i class="bi bi-check-circle me-1"></i>Save Changes
+        </button>
+    </div>
+</form>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

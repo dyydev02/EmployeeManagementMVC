@@ -1,0 +1,75 @@
+# .gitignore for ASP.NET Core / Visual Studio projects
+
+# Build output
+bin/
+obj/
+
+# VS/ Rider/ JetBrains
+.vs/
+.idea/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Visual Studio Code
+.vscode/
+
+# NuGet
+*.nupkg
+packages/
+.nuget/
+project.lock.json
+project.fragment.lock.json
+
+# Rider caches
+.idea/
+*.iml
+
+# ASP.NET Scaffolding
+ScaffoldingReadMe.txt
+
+# Publish output
+publish/
+
+# Entity Framework
+*.db
+*.db-journal
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Test output
+TestResults/
+
+# IIS Express
+/.vs/Config/applicationhost.config
+
+# User secrets
+secrets.json
+
+# Environment files
+.env
+
+# Local appsettings (do not commit secrets)
+appsettings.Development.json
+appsettings.Local.json
+
+# Generated static files
+wwwroot/lib/
+
+# Coverage
+coverage*/
+coverage.*
+
+# Other
+*.bak
+*.backup
+*.tmp
+
+# Ignore node_modules if present
+node_modules/

@@ -1,0 +1,50 @@
+@model EmployeeManagement.Domain.Dtos.EmployeeDto
+
+<div class="modal-header bg-danger text-white">
+    <h5 class="modal-title">
+        <i class="bi bi-trash me-2"></i>Delete Employee
+    </h5>
+    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+</div>
+<form id="deleteForm" asp-action="Delete" asp-route-id="@Model.Id" method="post" onsubmit="return submitForm('#deleteForm');">
+    @Html.AntiForgeryToken()
+    <div class="modal-body">
+        <div class="alert alert-warning">
+            <i class="bi bi-exclamation-triangle me-2"></i>
+            <strong>Warning!</strong> Are you sure you want to delete this employee?
+        </div>
+        
+        <dl class="row">
+            <dt class="col-sm-4">ID:</dt>
+            <dd class="col-sm-8">@Model.Id</dd>
+            
+            <dt class="col-sm-4">Name:</dt>
+            <dd class="col-sm-8"><strong>@Model.EmployeeName</strong></dd>
+            
+            <dt class="col-sm-4">Date of Birth:</dt>
+            <dd class="col-sm-8">@Model.DayOfBirth.ToShortDateString()</dd>
+            
+            <dt class="col-sm-4">Department:</dt>
+            <dd class="col-sm-8">@Model.DepartmentName</dd>
+            
+            <dt class="col-sm-4">Status:</dt>
+            <dd class="col-sm-8">
+                <span class="badge bg-@(Model.Status == "Active" ? "success" : Model.Status == "On Leave" ? "warning" : "secondary")">
+                    @Model.Status
+                </span>
+            </dd>
+        </dl>
+        
+        <p class="text-muted">
+            <small><i class="bi bi-info-circle me-1"></i>This action cannot be undone.</small>
+        </p>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+            <i class="bi bi-x-circle me-1"></i>Cancel
+        </button>
+        <button type="submit" class="btn btn-danger">
+            <i class="bi bi-trash me-1"></i>Delete
+        </button>
+    </div>
+</form>

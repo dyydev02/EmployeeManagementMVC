@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="MVC/EmployeeManagement.csproj" />
+  <Project Path="Tests/EmployeeManagement.Test.csproj" />
+</Solution>
